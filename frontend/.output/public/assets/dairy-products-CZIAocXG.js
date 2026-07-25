@@ -1,0 +1,1 @@
+var e=`/assets/dairy-products-Dq6K-AiV.png`;export{e as t};
