@@ -1,6 +1,9 @@
 import { initialNotifications, type Notification } from "./mock-data";
 
-const BACKEND_BASE = "http://127.0.0.1:8000/api";
+const BACKEND_BASE = 
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:8000/api"
+    : "https://milky-man-aojm.onrender.com/api";
 
 // Web Audio API Synthesizer Bell Notification Sound
 export function playBellSound() {
