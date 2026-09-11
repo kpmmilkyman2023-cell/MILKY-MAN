@@ -72,7 +72,8 @@ function AdminProducts() {
   const openAddModal = () => {
     setEditId(null);
     setName("");
-    setCategoryId(categoriesList[0]?.id ?? "");
+    const firstActiveCat = categoriesList.find((c) => c.active !== false);
+    setCategoryId(firstActiveCat?.id ?? "");
     setStock("100");
     setVariantQty("1 L");
     setVariantPrice("50");
@@ -291,9 +292,13 @@ function AdminProducts() {
                   required
                 >
                   <option value="" disabled>Select category...</option>
-                  {categoriesList.map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
-                  ))}
+                  {categoriesList
+                    .filter((c) => c.active !== false || c.id === categoryId)
+                    .map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}{!c.active ? " (Disabled)" : ""}
+                      </option>
+                    ))}
                 </select>
               </div>
               <div className="space-y-2">

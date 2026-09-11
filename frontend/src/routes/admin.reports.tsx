@@ -330,7 +330,78 @@ function AdminReports() {
             ))}
           </div>
         </div>
+
+        {/* Form Submissions Section: Contact Form Messages & Partner Registrations */}
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Contact Page Submissions */}
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-soft space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-display text-base font-bold text-foreground">Contact Form Messages</h3>
+                <p className="text-xs text-muted-foreground">Submissions from Contact Us page</p>
+              </div>
+              <Badge variant="outline" className="text-xs font-semibold">
+                {(() => {
+                  const saved = localStorage.getItem("mm_contact_messages");
+                  return saved ? JSON.parse(saved).length : 1;
+                })()} Messages
+              </Badge>
+            </div>
+            <div className="space-y-3 max-h-64 overflow-y-auto divide-y divide-border/60">
+              {(() => {
+                const saved = localStorage.getItem("mm_contact_messages");
+                const msgs = saved ? JSON.parse(saved) : [
+                  { id: "m1", name: "Suresh Kumar", email: "suresh@gmail.com", message: "Interested in bulk milk delivery for my restaurant.", submittedAt: "2026-09-11" }
+                ];
+                return msgs.map((m: any) => (
+                  <div key={m.id} className="pt-2 text-xs space-y-1">
+                    <div className="flex justify-between font-bold text-slate-800">
+                      <span>{m.name} ({m.email})</span>
+                      <span className="text-[10px] text-muted-foreground">{m.submittedAt}</span>
+                    </div>
+                    <p className="text-muted-foreground italic">"{m.message}"</p>
+                  </div>
+                ));
+              })()}
+            </div>
+          </div>
+
+          {/* Distributor Partner Applications */}
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-soft space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-display text-base font-bold text-foreground">Distributor Partner Applications</h3>
+                <p className="text-xs text-muted-foreground">Submissions from Be a Distributor page</p>
+              </div>
+              <Badge variant="outline" className="text-xs font-semibold">
+                {(() => {
+                  const saved = localStorage.getItem("mm_distributor_applications");
+                  return saved ? JSON.parse(saved).length : 1;
+                })()} Applications
+              </Badge>
+            </div>
+            <div className="space-y-3 max-h-64 overflow-y-auto divide-y divide-border/60">
+              {(() => {
+                const saved = localStorage.getItem("mm_distributor_applications");
+                const apps = saved ? JSON.parse(saved) : [
+                  { id: "d1", name: "Ramesh Patel", shopName: "Patel Dairy & Provisions", phone: "9876543210", email: "ramesh@pateldairy.in", location: "Kancheepuram, TN", submittedAt: "2026-09-11" }
+                ];
+                return apps.map((a: any) => (
+                  <div key={a.id} className="pt-2 text-xs space-y-1">
+                    <div className="flex justify-between font-bold text-slate-800">
+                      <span>{a.name} — {a.shopName || "Provisions Store"}</span>
+                      <span className="text-[10px] text-muted-foreground">{a.submittedAt}</span>
+                    </div>
+                    <p className="text-muted-foreground">Location: {a.location} | Phone: {a.phone} | Email: {a.email || "N/A"}</p>
+                  </div>
+                ));
+              })()}
+            </div>
+          </div>
+        </div>
+
       </div>
     </AppShell>
   );
 }
+

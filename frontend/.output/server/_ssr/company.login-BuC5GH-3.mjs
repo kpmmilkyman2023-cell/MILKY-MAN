@@ -1,5 +1,5 @@
 import { c as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-import { P as LogIn } from "../_libs/lucide-react.mjs";
+import { F as LogIn } from "../_libs/lucide-react.mjs";
 import { n as Button } from "./button-BTqzCnfc.mjs";
 import { _ as useNavigate, g as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as Input } from "./input-B8Q2ztVi.mjs";

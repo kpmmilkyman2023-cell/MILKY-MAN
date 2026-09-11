@@ -28,9 +28,9 @@ export const companyNav: NavItem[] = [
   { label: "Dashboard", to: "/company/dashboard", icon: LayoutDashboard },
   { label: "Browse Store", to: "/products", icon: Package },
   { label: "Cart", to: "/company/cart", icon: ShoppingCart },
-  { label: "Orders", to: "/company/orders", icon: ClipboardList },
-  { label: "Order History", to: "/company/order-history", icon: ClipboardList },
+  { label: "My Orders", to: "/company/orders", icon: ClipboardList },
   { label: "Notifications", to: "/company/notifications", icon: Bell },
   { label: "Profile", to: "/company/profile", icon: User },
 ];
+
 

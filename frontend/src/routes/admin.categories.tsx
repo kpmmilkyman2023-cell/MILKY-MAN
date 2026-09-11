@@ -133,7 +133,7 @@ function AdminCategories() {
               <TableRow>
                 <TableHead>Category Name</TableHead>
                 <TableHead>Description</TableHead>
-                <TableHead className="text-center">Products Count</TableHead>
+                {/* <TableHead className="text-center">Products Count</TableHead> */}
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -153,7 +153,7 @@ function AdminCategories() {
                   <TableRow key={c.id}>
                     <TableCell className="font-semibold">{c.name}</TableCell>
                     <TableCell className="text-muted-foreground text-sm">{c.description}</TableCell>
-                    <TableCell className="text-center font-medium">{c.productCount}</TableCell>
+                    {/* <TableCell className="text-center font-medium">{c.productCount}</TableCell> */}
                     <TableCell>
                       <Badge className={c.active ? "bg-success/20 text-success" : "bg-muted text-muted-foreground"}>
                         {c.active ? "Active" : "Inactive"}

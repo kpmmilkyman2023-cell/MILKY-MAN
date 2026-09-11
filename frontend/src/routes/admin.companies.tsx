@@ -40,6 +40,15 @@ function AdminCompanies() {
     toast.success(`Company status updated to ${newStatus}`);
   };
 
+  const handleDelete = (id: string, name: string) => {
+    if (window.confirm(`Are you sure you want to delete company "${name}"?`)) {
+      const updated = list.filter(c => c.id !== id);
+      setList(updated);
+      localStorage.setItem("mm_companies", JSON.stringify(updated));
+      toast.success(`Company "${name}" deleted successfully`);
+    }
+  };
+
   const filtered = list.filter(
     (c) =>
       c.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -149,6 +158,15 @@ function AdminCompanies() {
                             Activate
                           </Button>
                         )}
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          className="h-8 px-2"
+                          title="Delete Company"
+                          onClick={() => handleDelete(c.id, c.name)}
+                        >
+                          Delete
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -161,3 +179,4 @@ function AdminCompanies() {
     </AppShell>
   );
 }
+

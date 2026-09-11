@@ -47,12 +47,28 @@ function DistributorsPage() {
       return;
     }
     setLoading(true);
+
+    // Save to localStorage for Admin view
+    const savedAppsRaw = localStorage.getItem("mm_distributor_applications");
+    const apps = savedAppsRaw ? JSON.parse(savedAppsRaw) : [];
+    const newApp = {
+      id: `dist_${Date.now()}`,
+      name: form.name,
+      shopName: form.shopName,
+      phone: form.phone,
+      email: form.email,
+      location: form.location,
+      submittedAt: new Date().toISOString().split("T")[0],
+    };
+    localStorage.setItem("mm_distributor_applications", JSON.stringify([newApp, ...apps]));
+
     setTimeout(() => {
       toast.success("Distributor application submitted successfully!");
       setForm({ name: "", shopName: "", phone: "", email: "", location: "" });
       setLoading(false);
-    }, 1000);
+    }, 800);
   };
+
 
   const d = content?.distributors;
 

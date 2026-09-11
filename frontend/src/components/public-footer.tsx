@@ -121,7 +121,13 @@ export function PublicFooter() {
           <div>
             © {new Date().getFullYear()} D+ Milky Man. All rights reserved.
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/admin/dashboard"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600/10 text-emerald-600 hover:bg-emerald-600/20 text-xs font-bold transition-colors"
+            >
+              Return to Admin Panel →
+            </Link>
             <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
               Purity & Quality Guaranteed
             </span>
@@ -131,3 +137,4 @@ export function PublicFooter() {
     </footer>
   );
 }
+

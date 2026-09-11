@@ -11,22 +11,30 @@ export function PublicHeader() {
   const [cartCount, setCartCount] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    if (isAdmin) {
-      navigate({ to: "/admin/dashboard" });
-    }
-  }, [isAdmin, navigate]);
+// Allow admins to view public landing pages freely without forced redirect
+
 
   useEffect(() => {
-    if (isLoggedIn) {
+    const updateCartCount = () => {
       const savedCart = localStorage.getItem("mm_cart");
       if (savedCart) {
         const items = JSON.parse(savedCart);
         const total = items.reduce((acc: number, item: any) => acc + item.qty, 0);
         setCartCount(total);
+      } else {
+        setCartCount(0);
       }
-    }
-  }, [isLoggedIn]);
+    };
+
+    updateCartCount();
+    window.addEventListener("storage", updateCartCount);
+    const interval = setInterval(updateCartCount, 1000);
+    return () => {
+      window.removeEventListener("storage", updateCartCount);
+      clearInterval(interval);
+    };
+  }, []);
+
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-border bg-white/95 backdrop-blur-md py-4 px-6 lg:px-10 shadow-sm">
@@ -66,18 +74,23 @@ export function PublicHeader() {
             Admin
           </Link>
           
-          {isLoggedIn && (
-            <Link to="/company/cart" className="relative p-2 text-primary hover:text-primary-glow transition-colors">
-              <ShoppingCart className="h-6 w-6" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          )}
+          <Link to="/company/cart" title="View Shopping Cart" className="relative p-2 text-primary hover:text-primary-glow transition-colors">
+            <ShoppingCart className="h-6 w-6" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-white shadow-sm">
+                {cartCount}
+              </span>
+            )}
+          </Link>
 
-          {isLoggedIn ? (
+
+          {isAdmin ? (
+            <Link to="/admin/dashboard" className="hidden md:inline-block">
+              <Button className="h-10 rounded-full bg-emerald-700 px-5 font-semibold text-white shadow-soft hover:bg-emerald-800 transition-all hover:scale-105 duration-300">
+                <span>Admin Panel</span>
+              </Button>
+            </Link>
+          ) : isLoggedIn ? (
             <Link to="/company/dashboard" className="hidden md:inline-block">
               <Button className="h-10 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-soft hover:bg-primary-glow transition-all hover:scale-105 duration-300">
                 <span>Dashboard</span>
@@ -91,6 +104,7 @@ export function PublicHeader() {
               </Button>
             </Link>
           )}
+
 
           {/* Mobile Menu Button */}
           <button

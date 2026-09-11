@@ -46,12 +46,26 @@ function ContactPage() {
       return;
     }
     setLoading(true);
+
+    // Save to localStorage for Admin view
+    const savedMessagesRaw = localStorage.getItem("mm_contact_messages");
+    const messages = savedMessagesRaw ? JSON.parse(savedMessagesRaw) : [];
+    const newSubmission = {
+      id: `msg_${Date.now()}`,
+      name: form.name,
+      email: form.email,
+      message: form.message,
+      submittedAt: new Date().toISOString().split("T")[0],
+    };
+    localStorage.setItem("mm_contact_messages", JSON.stringify([newSubmission, ...messages]));
+
     setTimeout(() => {
       toast.success("Message sent successfully!");
       setForm({ name: "", email: "", message: "" });
       setLoading(false);
-    }, 1000);
+    }, 800);
   };
+
 
   const d = content?.contact;
 

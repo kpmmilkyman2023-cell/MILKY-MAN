@@ -81,15 +81,18 @@ function CompanyProductsPage() {
     setOrderQty(1);
   };
 
-  // Filter products
+  // Filter products (hide products whose category or product status is disabled)
   const filteredProducts = productsList
     .filter((prod) => {
+      const isCatActive = categoriesList.find((c) => c.id === prod.categoryId)?.active !== false;
       const matchesSearch = prod.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
         prod.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === "all" || prod.categoryId === selectedCategory;
-      return matchesSearch && matchesCategory;
+      return prod.active !== false && isCatActive && matchesSearch && matchesCategory;
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+
+  const activeCategoriesList = categoriesList.filter((c) => c.active !== false);
 
   return (
     <AppShell
@@ -131,7 +134,7 @@ function CompanyProductsPage() {
           >
             All Categories
           </Button>
-          {categoriesList.map((cat) => (
+          {activeCategoriesList.map((cat) => (
             <Button
               key={cat.id}
               variant={selectedCategory === cat.id ? "default" : "outline"}

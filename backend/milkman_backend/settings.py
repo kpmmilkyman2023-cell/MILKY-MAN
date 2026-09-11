@@ -69,66 +69,39 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'milkman_backend.wsgi.application'
 
-# Database configuration (MySQL with SQLite fallback if MySQL isn't running/configured)
-DB_ENGINE = os.getenv('DB_ENGINE', 'django.db.backends.mysql')
-
-if DB_ENGINE == 'django.db.backends.mysql':
-    mysql_available = False
-    
-    db_ssl_ca = os.getenv('DB_SSL_CA')
-    ssl_config = {}
-    if db_ssl_ca:
-        ca_path = Path(db_ssl_ca)
-        if not ca_path.is_absolute():
-            ca_path = BASE_DIR / ca_path
+# Database configuration - Exclusively TiDB Cloud / MySQL Database
+db_ssl_ca = os.getenv('DB_SSL_CA')
+ssl_config = {}
+if db_ssl_ca:
+    ca_path = Path(db_ssl_ca)
+    if not ca_path.is_absolute():
+        ca_path = BASE_DIR / ca_path
+    if ca_path.exists():
         ssl_config['ca'] = str(ca_path)
 
+# If no custom CA file exists, fall back to certifi CA bundle if installed
+if 'ca' not in ssl_config:
     try:
-        import MySQLdb
-        db = MySQLdb.connect(
-            host=os.getenv('DB_HOST', 'localhost'),
-            user=os.getenv('DB_USER', 'root'),
-            passwd=os.getenv('DB_PASSWORD', ''),
-            port=int(os.getenv('DB_PORT', '3306')),
-            connect_timeout=10,
-            ssl=ssl_config
-        )
-        db.close()
-        mysql_available = True
-    except Exception as e:
-        print(f"Database connection check failed: {e}")
+        import certifi
+        ssl_config['ca'] = certifi.where()
+    except ImportError:
         pass
 
-    if mysql_available:
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.mysql',
-                'NAME': os.getenv('DB_NAME', 'milk_man'),
-                'USER': os.getenv('DB_USER', 'root'),
-                'PASSWORD': os.getenv('DB_PASSWORD', ''),
-                'HOST': os.getenv('DB_HOST', 'localhost'),
-                'PORT': os.getenv('DB_PORT', '3306'),
-                'OPTIONS': {
-                    'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-                    'charset': 'utf8mb4',
-                    'ssl': ssl_config,
-                }
-            }
-        }
-    else:
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.sqlite3',
-                'NAME': BASE_DIR / 'db.sqlite3',
-            }
-        }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('DB_NAME', 'milk_man'),
+        'USER': os.getenv('DB_USER', 'root'),
+        'PASSWORD': os.getenv('DB_PASSWORD', ''),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PORT': os.getenv('DB_PORT', '3306'),
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'charset': 'utf8mb4',
+            'ssl': ssl_config,
         }
     }
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

@@ -52,15 +52,16 @@ function ProductsPage() {
     await api.seedInitialDataIfEmpty(initialCategories, initialProducts);
 
     const cats = await api.getCategories();
-    setCategoriesList(cats);
+    setCategoriesList(cats && cats.length > 0 ? cats : initialCategories);
 
     const prods = await api.getProducts();
-    setProductsList(prods);
+    setProductsList(prods && prods.length > 0 ? prods : initialProducts);
   };
 
   useEffect(() => {
     refreshData();
   }, []);
+
 
   const handleAddToCart = (prod: any) => {
     if (isLoggedIn) {
@@ -99,15 +100,20 @@ function ProductsPage() {
 
   const pageData = content?.productsPage;
 
-  // Filter & Search & Sort Products
-  const filteredProducts = productsList
+  const activeProductsList = (productsList && productsList.length > 0 ? productsList : initialProducts).filter(
+    (p) => p.active !== false
+  );
+
+  const filteredProducts = activeProductsList
     .filter((prod) => {
-      const matchesSearch = prod.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      const matchesSearch =
+        prod.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
         prod.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = activeCategory === "all" || prod.categoryId === activeCategory;
       return matchesSearch && matchesCategory;
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-white flex flex-col justify-between">
@@ -163,7 +169,9 @@ function ProductsPage() {
                 >
                   All
                 </Button>
-                {categoriesList.map((cat) => (
+                {categoriesList
+                  .filter((cat) => cat.active !== false)
+                  .map((cat) => (
                   <Button
                     key={cat.id}
                     variant={activeCategory === cat.id ? "default" : "outline"}

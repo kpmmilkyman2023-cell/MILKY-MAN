@@ -514,6 +514,26 @@ var Download = createLucideIcon("download", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ExternalLink = createLucideIcon("external-link", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "M10 14 21 3",
+		key: "gplh6r"
+	}],
+	["path", {
+		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Facebook = createLucideIcon("facebook", [["path", {
 	d: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
 	key: "1jg4f8"
@@ -580,6 +600,28 @@ var Funnel = createLucideIcon("funnel", [["path", {
 	d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
 	key: "sc7q7i"
 }]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Globe = createLucideIcon("globe", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
+		key: "13o1zl"
+	}],
+	["path", {
+		d: "M2 12h20",
+		key: "9i4pu4"
+	}]
+]);
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -844,6 +886,26 @@ var MapPin = createLucideIcon("map-pin", [["path", {
 	r: "3",
 	key: "ilqhr7"
 }]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Menu = createLucideIcon("menu", [
+	["path", {
+		d: "M4 5h16",
+		key: "1tepv9"
+	}],
+	["path", {
+		d: "M4 12h16",
+		key: "1lakjw"
+	}],
+	["path", {
+		d: "M4 19h16",
+		key: "1djgab"
+	}]
+]);
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -1383,4 +1445,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { CircleQuestionMark as $, MapPin as A, IndianRupee as B, PowerOff as C, Package as D, PanelLeft as E, Lock as F, FileText as G, Heart as H, Leaf as I, DollarSign as J, Facebook as K, LayoutDashboard as L, MailOpen as M, LogOut as N, Milk as O, LogIn as P, Circle as Q, Instagram as R, Power as S, Phone as T, Funnel as U, History as V, FolderTree as W, Clock as X, CreditCard as Y, ClipboardList as Z, Settings as _, UserPlus as a, Calendar as at, Save as b, TrendingUp as c, Bell as ct, Sparkles as d, ArrowLeft as dt, CirclePlus as et, ShoppingCart as f, Activity as ft, ShieldAlert as g, ShieldCheck as h, User as i, ChartColumn as it, Mail as j, MessageSquare as k, Trash2 as l, Award as lt, Shield as m, Wallet as n, ChevronRight as nt, UserCheck as o, Building as ot, ShoppingBag as p, Download as q, Users as r, Check as rt, Truck as s, Building2 as st, X as t, CircleCheck as tt, SquarePen as u, ArrowRight as ut, Send as v, Plus as w, RefreshCw as x, Search as y, Info as z };
+export { Clock as $, Menu as A, Info as B, PowerOff as C, Package as D, PanelLeft as E, LogIn as F, Funnel as G, History as H, Lock as I, Facebook as J, FolderTree as K, Leaf as L, Mail as M, MailOpen as N, Milk as O, LogOut as P, CreditCard as Q, LayoutDashboard as R, Power as S, Phone as T, Heart as U, IndianRupee as V, Globe as W, Download as X, ExternalLink as Y, DollarSign as Z, Settings as _, UserPlus as a, ChevronRight as at, Save as b, TrendingUp as c, Calendar as ct, Sparkles as d, Bell as dt, ClipboardList as et, ShoppingCart as f, Award as ft, ShieldAlert as g, ShieldCheck as h, Activity as ht, User as i, CircleCheck as it, MapPin as j, MessageSquare as k, Trash2 as l, Building as lt, Shield as m, ArrowLeft as mt, Wallet as n, CircleQuestionMark as nt, UserCheck as o, Check as ot, ShoppingBag as p, ArrowRight as pt, FileText as q, Users as r, CirclePlus as rt, Truck as s, ChartColumn as st, X as t, Circle as tt, SquarePen as u, Building2 as ut, Send as v, Plus as w, RefreshCw as x, Search as y, Instagram as z };

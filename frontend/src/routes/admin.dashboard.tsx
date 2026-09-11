@@ -51,6 +51,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { InvoiceModal } from "@/components/invoice-modal";
+import { Button } from "@/components/ui/button";
+
 export const Route = createFileRoute("/admin/dashboard")({
   head: () => ({ meta: [{ title: "Admin Dashboard — D+ Milky Man" }] }),
   component: AdminDashboard,
@@ -61,6 +64,8 @@ function AdminDashboard() {
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
   const [productsList, setProductsList] = useState<any[]>([]);
   const [ordersList, setOrdersList] = useState<any[]>([]);
+  const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState<any>(null);
+
 
   useEffect(() => {
     const refreshData = async () => {
@@ -297,6 +302,7 @@ function AdminDashboard() {
                 <TableHead>Amount</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Payment</TableHead>
+                <TableHead className="text-right">Invoice</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -320,11 +326,22 @@ function AdminDashboard() {
                       {o.payment}
                     </Badge>
                   </TableCell>
+                  <TableCell className="text-right">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 border-emerald-500/30 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 gap-1 text-xs font-semibold"
+                      onClick={() => setSelectedInvoiceOrder(o)}
+                    >
+                      <FileText className="h-3.5 w-3.5" /> Invoice
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </div>
+
 
         <div className="space-y-6">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
@@ -371,9 +388,19 @@ function AdminDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Tax Invoice Modal */}
+      {selectedInvoiceOrder && (
+        <InvoiceModal
+          order={selectedInvoiceOrder}
+          company={companiesList.find(c => c.id === selectedInvoiceOrder.companyId)}
+          onClose={() => setSelectedInvoiceOrder(null)}
+        />
+      )}
     </AppShell>
   );
 }
+
 
 export function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
